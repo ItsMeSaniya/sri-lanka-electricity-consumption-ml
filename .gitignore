@@ -14,3 +14,9 @@ __pycache__/
 *.temp
 *.swp
 *~
+# Local raw dataset
+data/raw/
+data/processed/
+
+# Jupyter notebook checkpoints
+.ipynb_checkpoints/
