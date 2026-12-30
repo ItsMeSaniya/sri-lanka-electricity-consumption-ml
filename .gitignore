@@ -17,6 +17,11 @@ __pycache__/
 # Local raw dataset
 data/raw/
 data/processed/
+reports/figures/
 
 # Jupyter notebook checkpoints
 .ipynb_checkpoints/
+.vscode/
+.idea/
+*.log
+logs/

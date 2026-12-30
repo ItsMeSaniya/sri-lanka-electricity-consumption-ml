@@ -1,0 +1,128 @@
+{
+  "selection": {
+    "model_features": [
+      "lag_1",
+      "lag_2",
+      "lag_3",
+      "previous_3_mean",
+      "previous_3_min",
+      "previous_3_max",
+      "previous_3_std",
+      "change_1_2",
+      "change_2_3",
+      "target_month_number",
+      "target_quarter",
+      "target_year"
+    ],
+    "selected_hyperparameters": {
+      "depth": 8,
+      "learning_rate": 0.03,
+      "max_iterations": 500,
+      "best_iteration": 454,
+      "early_stopping_rounds": 40,
+      "loss_function": "MAE",
+      "eval_metric": "MAE"
+    },
+    "selection_basis": "lowest validation MAE; reduced feature set only if strictly better",
+    "validation_mae": 19.24649744978878,
+    "training_period": [
+      "2023-01",
+      "2023-12"
+    ],
+    "validation_period": [
+      "2024-01",
+      "2024-04"
+    ],
+    "test_period": [
+      "2024-05",
+      "2024-10"
+    ],
+    "random_seed": 4371,
+    "package_versions": {
+      "python": "3.13.7",
+      "pandas": "2.3.2",
+      "numpy": "2.3.3",
+      "scikit-learn": "1.8.0",
+      "catboost": "1.2.10",
+      "matplotlib": "3.10.8"
+    },
+    "unit_limitation": "Published monthly consumption says kW; kWh is unverified. No conversion.",
+    "prediction_postprocessing": "Clip all finite model and baseline predictions at zero."
+  },
+  "validation": {
+    "persistence": {
+      "mae": 19.123639529821506,
+      "rmse": 47.56349990059295,
+      "r2": 0.8613000470012779,
+      "mae_improvement_vs_persistence_pct": 0.0
+    },
+    "three_month_average": {
+      "mae": 21.110247320521587,
+      "rmse": 46.671342673813506,
+      "r2": 0.8664544884749148,
+      "mae_improvement_vs_persistence_pct": -10.388230690095124
+    },
+    "decision_tree": {
+      "mae": 20.15335293647045,
+      "rmse": 45.697880884111115,
+      "r2": 0.8719673223800989,
+      "mae_improvement_vs_persistence_pct": -5.384505418245331
+    },
+    "catboost": {
+      "mae": 19.24649744978878,
+      "rmse": 45.4250947169334,
+      "r2": 0.8734913012392577,
+      "mae_improvement_vs_persistence_pct": -0.6424400531901283
+    }
+  },
+  "test": {
+    "persistence": {
+      "mae": 19.40176572991793,
+      "rmse": 47.904696467353595,
+      "r2": 0.8679538042149068,
+      "mae_improvement_vs_persistence_pct": 0.0
+    },
+    "three_month_average": {
+      "mae": 20.40762386360496,
+      "rmse": 45.54449359847859,
+      "r2": 0.8806447673891529,
+      "mae_improvement_vs_persistence_pct": -5.184363875376439
+    },
+    "decision_tree": {
+      "mae": 20.20622596567148,
+      "rmse": 45.457809612280705,
+      "r2": 0.8810986682086286,
+      "mae_improvement_vs_persistence_pct": -4.1463248600773195
+    },
+    "catboost": {
+      "mae": 20.567587581891264,
+      "rmse": 48.89319797828399,
+      "r2": 0.8624480989795038,
+      "mae_improvement_vs_persistence_pct": -6.008844082554878
+    }
+  },
+  "split_rows": {
+    "train": 48313,
+    "validation": 16079,
+    "test": 24126
+  },
+  "feature_importance": {
+    "previous_3_min": 26.419773659984806,
+    "lag_1": 18.40638388064084,
+    "previous_3_max": 12.119806351041953,
+    "lag_2": 10.766735840309002,
+    "previous_3_mean": 9.004916224066854,
+    "lag_3": 5.8591003661261905,
+    "change_2_3": 4.676200575622714,
+    "change_1_2": 4.1174945734264865,
+    "target_month_number": 3.4220647411008787,
+    "target_quarter": 3.2676379863813874,
+    "previous_3_std": 1.939885801298886,
+    "target_year": 0.0
+  },
+  "decision_tree_hyperparameters": {
+    "max_depth": 8,
+    "min_samples_leaf": 30,
+    "random_state": 4371
+  }
+}

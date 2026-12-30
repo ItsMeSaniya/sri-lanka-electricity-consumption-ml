@@ -1,0 +1,20 @@
+# Phase 3: one-month-ahead model evaluation
+
+Run `python -m pip install -r requirements.txt`, `python src/train_model.py`, then `python -m unittest discover -s tests -v` from the project root. Training reads the existing Phase 2 processed splits; it does not rebuild them. Exact results are in `metrics.json`, `model_comparison.csv`, `tuning_results.csv` and `monthly_test_metrics.csv`. No household-level predictions are saved.
+
+The supervised target is `target_consumption`, in the source's reported monthly units. The model input uses the ordered `FEATURES` list imported from `src/data_prep.py`; `household_ID`, raw `month` and target are excluded. The three lagged readings are completed months before each target month. One-month-ahead evaluation permits an earlier month's observed reading to supply a later month's lag. The same 48,313 training, 16,079 validation and 24,126 test rows are used for every model. The script loads the test CSV at startup, but selects CatBoost settings and features using validation MAE alone. It saves that selection before computing test predictions or metrics.
+
+Persistence predicts `lag_1`; the second simple baseline predicts `previous_3_mean`. The decision tree uses `max_depth=8`, `min_samples_leaf=30`, `random_state=4371`. CatBoost was selected for its ability to represent nonlinear effects in a compact numeric tabular dataset. Its CPU search tried depth 4/6/8 × learning rate 0.03/0.1, with at most 500 iterations, MAE loss/evaluation, seed 4371 and 40-round validation early stopping. The lowest CatBoost validation MAE was depth 8, learning rate 0.03, best iteration 454. One further validation run removed `target_year`; its MAE was identical (19.2465), so the full feature set was retained by the predeclared strict-improvement rule. `target_year` is constant in the 2023 training data, so this comparison cannot establish a useful year effect. No test-driven tuning or refit occurred. All finite predictions are clipped at zero, consistently for baselines and models.
+
+| Model | Validation MAE | Validation RMSE | Validation R² | Test MAE | Test RMSE | Test R² | Test MAE change vs persistence |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Persistence | 19.124 | 47.563 | 0.861 | **19.402** | 47.905 | 0.868 | 0.00% |
+| Three-month average | 21.110 | 46.671 | 0.866 | 20.408 | 45.544 | 0.881 | −5.18% |
+| Decision tree | 20.153 | 45.698 | 0.872 | 20.206 | 45.458 | 0.881 | −4.15% |
+| CatBoost | 19.246 | 45.425 | 0.873 | 20.568 | 48.893 | 0.862 | **−6.01%** |
+
+MAE is the selection metric. Persistence wins on validation and test MAE; the saved CatBoost is an evaluated research artifact, not a demonstrated improvement. The three-month average and tree have lower test RMSE and higher R² than persistence, illustrating the metric tradeoff. Negative improvement means a larger MAE. MAPE is omitted because valid targets include zero.
+
+CatBoost's leading reported importances are previous three-month minimum (26.42), latest reading (18.41), three-month maximum (12.12), two-month lag (10.77) and three-month mean (9.00). These are model-specific split importances, not causal effects; correlated summary and lag features share signal. Existing charts are retained outside the repository in `../development_reference/figures/`. Running `python src/train_model.py` regenerates charts locally under the ignored `reports/figures/` directory, along with a new training run; chart regeneration was not needed for this organization phase.
+
+Limitations: only 25 months of source history; repeated observations from the same households; no household-disjoint evaluation. Test observations end in October 2024, so no accuracy has been demonstrated for 2025 or 2026. The source labels monthly consumption “kW”, while kWh would be the usual energy unit; this ambiguity remains unresolved, and no conversion was made. Billing-cycle length and unusual zero/high readings also remain unverified. Do not treat this historical LECO sample as a nationwide or operational forecast benchmark.

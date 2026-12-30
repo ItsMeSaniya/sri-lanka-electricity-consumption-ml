@@ -1,0 +1,50 @@
+{
+  "model_features": [
+    "lag_1",
+    "lag_2",
+    "lag_3",
+    "previous_3_mean",
+    "previous_3_min",
+    "previous_3_max",
+    "previous_3_std",
+    "change_1_2",
+    "change_2_3",
+    "target_month_number",
+    "target_quarter",
+    "target_year"
+  ],
+  "selected_hyperparameters": {
+    "depth": 8,
+    "learning_rate": 0.03,
+    "max_iterations": 500,
+    "best_iteration": 454,
+    "early_stopping_rounds": 40,
+    "loss_function": "MAE",
+    "eval_metric": "MAE"
+  },
+  "selection_basis": "lowest validation MAE; reduced feature set only if strictly better",
+  "validation_mae": 19.24649744978878,
+  "training_period": [
+    "2023-01",
+    "2023-12"
+  ],
+  "validation_period": [
+    "2024-01",
+    "2024-04"
+  ],
+  "test_period": [
+    "2024-05",
+    "2024-10"
+  ],
+  "random_seed": 4371,
+  "package_versions": {
+    "python": "3.13.7",
+    "pandas": "2.3.2",
+    "numpy": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "catboost": "1.2.10",
+    "matplotlib": "3.10.8"
+  },
+  "unit_limitation": "Published monthly consumption says kW; kWh is unverified. No conversion.",
+  "prediction_postprocessing": "Clip all finite model and baseline predictions at zero."
+}
