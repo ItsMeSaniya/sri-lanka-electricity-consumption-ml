@@ -31,3 +31,11 @@ The earlier Streamlit interface remains available with `python -m streamlit run 
 For experiment reproduction with local data, run `python src/data_prep.py` to recreate the original processed splits, `python src/train_model.py` for the initial experiment, or `python src/improve_model.py` for the bounded improvement search. Training commands do retrain models. Run tests with `python -m unittest discover -s tests -v`. Raw and processed household records are excluded from Git.
 
 See [data preparation](reports/data_preparation.md), [initial model training](reports/model_training.md) and [model improvement](reports/model_improvement.md) for methods and results. The source's kW/kWh label is unresolved, so the app reports source values as consumption units without conversion. It does not estimate bill cost, and no accuracy has been demonstrated beyond October 2024. Historical evaluation used repeated observations from the same households. The retrospective period was previously examined and is not an independent future-period holdout.
+
+### Published Dataset
+
+The prepared electricity forecasting dataset contains 76,149 records and 20 columns, derived from the RECON-SL residential electricity consumption dataset.
+
+- [Prepared dataset and data card on Kaggle](https://www.kaggle.com/datasets/sanindusandeepa/sri-lankan-household-electricity-forecasting/data)
+- [Original RECON-SL dataset](https://zenodo.org/records/15023048)
+- License: Creative Commons Attribution 4.0 International (CC BY 4.0).
